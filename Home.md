@@ -27,9 +27,9 @@ RBDL needs the information regarding the center of mass, mass, and inertia of ea
 # Create a body for a given mass, center of mass, and inertia 
 
 # the CoM 
+# mass of each link of the robot in here we are considering value one #for all of the links (these values should # match the mass values in the yaml file for the robot. 
 
-mass_arr = [[1],[1],[1],[1],[1],[1],[1],[1]]# mass of each link of the robot in here we are considering value one #for all of the links (these values should match the mass values in the yaml file for the robot 
-
+mass_arr = [[1],[1],[1],[1],[1],[1],[1],[1]]
 mass_arr = np.array(mass_arr)  
 
   
