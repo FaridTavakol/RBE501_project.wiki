@@ -2,11 +2,12 @@
 
 Written by Farid Tavakol
 
-This example demonstrates the derivation of the dynamics model of a serial robot using the RBDL library and the implementation of a gravity compensation controller in the AMBF simulator. For this example, we will use the KUKA lbr model as our test case but the same procedure can be used for other serial manipulators. Also, the RBDL library can be used for closed chain manipulators such as the dVRK MTM and PSM but it requires additional steps when creating the robot’s description in the RBDL. It is worth mentioning that the RBDL library is originally written as a C++ library but is also available as a python library using a python wrapper. The RBDL library can be accessed using [this](https://github.com/ORB-HD/rbdl-orb) link.   
+This example demonstrates the derivation of the dynamics model of a serial robot using the RBDL library and the implementation of a gravity compensation controller in the AMBF simulator. For this example, we will use the KUKA lbr model as our test case but the same procedure can be used for other serial manipulators. Also, the RBDL library can be used for closed chain manipulators such as the dVRK MTM and PSM but it requires additional steps when creating the robot’s description in the RBDL. It is worth mentioning that the RBDL library is originally written as a C++ library but is also available as a python library using a python wrapper. In this example, we will use the python wrapper for the RBDL. The RBDL library can be accessed using [this](https://github.com/ORB-HD/rbdl-orb) link.
 
-We will first start off by describing the robot model in the RBDL and then proceed to the design of the gravity compensation controller.     
 
-For the first part, we use rbdl, numpy, and yaml libraries.  
+We will first start off by describing the robot's model in the RBDL and then proceed to the design of the gravity compensation controller in the AMBF. So, we would need two files, where in the first file we use RBDL to derive the dynamics of the robot, and in the second file, we implement the gravity compensation controller and visualize the robot in the AMBF.     
+
+For describing the robot's model in the RBDL, we use rbdl, numpy, and yaml libraries.  
 
 ```python   
 
@@ -18,7 +19,7 @@ import yaml
 
 ```   
 
-RBDL needs the information regarding the center of mass, mass, and inertia of each link of the robot in order to derive the dynamics model of the robot. Thus, we use the values for those attributes from the robot's description file (YAML) to pass the required information to the RBDL.   
+RBDL needs the information regarding the center of mass, mass, parent distance, the inertia, and the rotation axis for each link of the robot in order to derive the dynamics model. All those information are accessible through the robot's description file (YAML). For deriving the inertia of each link simply use the`get_inertia` command to access the values of inertia for each link.   
 
 ```python 
 
