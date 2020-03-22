@@ -33,11 +33,6 @@ inertia = np.array(inertia) # 8x3
 joint_rot_z = rbdl.Joint.fromJointType ("JointTypeRevoluteZ")# for revoulute joints
 joint_fixed= rbdl.Joint.fromJointType ("JointTypeFixed") #for the base
 # Some double checking for the assigned values  
-# Function to get the type of joint 
-# J_type = [['JointTypeFixed']] 
-# J_type = [['JointTypeRevoluteZ']]  
-# J_type = np.array(J_type) 
-# print 'J_type', J_type
 # print 'mass', np.shape(mass_arr)
 # print 'inertia', np.shape(inertia)
 # print 'com_pos', np.shape(com_pos)
