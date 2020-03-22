@@ -184,7 +184,7 @@ active = True
 pos = []
 # ROS Subscriber callback function
 def get_joint_values(data):
-	global state_msg, actihttps://docs.google.com/drawings/d/1LHi0deTCpyryJ5flCDA4lA5dDSjRCl5UPE4nil_R_-I/editve, pos
+	global state_msg, active, pos
 	pos = data.joint_positions
 	pos=np.asarray(pos)
 	return pos
@@ -213,6 +213,6 @@ if __name__ == '__main__':
     try:
         main()
     except rospy.ROSInterruptException:
-        pass	return pos
+        pass
 ```
 So, we have successfully created the gravity compensation controller for the KUKA lbr arm. To test your controller, you could interact with the robot in using the mouse or any other haptic deivces and the robot should remain stationary in any arbitrary position that you move it to. Below are some screenshots of the robot put in some arbitrary positions while being controlled by the gravity compensation controller.
