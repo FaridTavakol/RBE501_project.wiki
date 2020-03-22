@@ -84,6 +84,8 @@ joint_fixed= rbdl.Joint.fromJointType ("JointTypeFixed") #for the base
 ``` 
 Now we need to create the kinematic chain of the robot using the physical values that we just defined in the previous section.
 ```python
+model = rbdl.Model()
+model.gravity=[0,0,-9.81] # defining the direction of the gravity in the z direction (the default direction is set in the negative Y direction) 
 # first we create the spacial transformation for each links of the robot. 
 trans = rbdl.SpatialTransform()
 trans.E = np.eye(3)#np.array([[0.0, -1.0, 0.0],[1.0,0.0,0.0],[0.0,0.0,1.0]])
