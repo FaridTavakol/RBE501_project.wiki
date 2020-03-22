@@ -4,6 +4,7 @@ Written by Farid Tavakol
 
 This example demonstrates the derivation of the dynamics model of a serial robot using the RBDL library and the implementation of a gravity compensation controller in the AMBF simulator. For this example, we will use the KUKA lbr model as our test case but the same procedure can be used for other serial manipulators. Also, the RBDL library can be used for closed chain manipulators such as the dVRK MTM and PSM but it requires additional steps when creating the robot’s description in the RBDL. It is worth mentioning that the RBDL library is originally written as a C++ library but is also available as a python library using a python wrapper. In this example, we will use the python wrapper for the RBDL. The RBDL library can be accessed using [this](https://github.com/ORB-HD/rbdl-orb) link.
 
+## Part one: Creating the robot model in the RBDL
 
 We will first start off by describing the robot's model in the RBDL and then proceed to the design of the gravity compensation controller in the AMBF. So, we would need two files, where in the first file we use RBDL to derive the dynamics of the robot, and in the second file, we implement the gravity compensation controller and visualize the robot in the AMBF.     
 
@@ -204,4 +205,8 @@ def get_G(q_):
     return tau
 ````
 This marks the end of our first file. To summerize what we have done so far:
-* Create the robot's model in the RBDL library using the values in the YAML file
+* **Create the robot's model in the RBDL library using the values in the YAML file**
+* **Create the inverse dynamics function to return torque values**
+
+Now we will proceed to the second part of the tutorial that is the design of a gravity compensation controller for the KUKA lbr arm in the AMBF environment.
+## Part one: Creating the robot model in the RBDL
