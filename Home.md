@@ -122,23 +122,6 @@ body_8 = model.AppendBody(trans7, joint_rot_z, body7)
 # print 'trans', trans
 ```
 So far we have successfully built our robot's model in the RBDL. Now in order to be able to implement the gravity compensation controller, we need to use the inverse dynamics equation, which takes the joints position, velocity, and acceleration as input and passes the torque values for each joint of the robot. We then will feed the resulting torque back to the robot's joints to compensate for the gravity forces. Note that in the gravity compensation controller the values for the velocity and acceleration are put equal to zero since the robot is stationary and only the values for the position change. Thus, we put the `qdot` and `qddot` equal to zero.
-```python
-q = np.zeros (model.q_size)
-qdot = np.zeros (model.qdot_size)
-qddot = np.zeros (model.qdot_size)
-tau = np.zeros (model.qdot_size)
-#print("shape of q:",np.shape(q))
-#print("Size of q:",np.size(q))
-# some more ways to test the correctness of the robot model. Given an arbitrary location described in the local  frame of a link, we can see it's location w.r.t the world frame
-# COM_L1 = np.array([0.0, 0.0, 0.0])
-# COM_L1_base = rbdl.CalcBodyToBaseCoordinates (model, q, body_1, COM_L1)
-# print 'COM_L1_base: ', COM_L1_base
-# Another example
-#q[1] =3.14/2 # giving a 90 degree rotation to the second joint of the robot
-#COM_L3 = np.array([0.0, -1.0, 0.0]) # a point defined in the local frame of link two 
-#COM_L3_base = rbdl.CalcBodyToBaseCoordinates (model, q, body_3, COM_L3)
-#print 'Point Location wrt base: ', COM_L3_base
-```
 now we define a function that calculates the torque values for each joint of the robot.
 ```python
 def get_G(q_):
