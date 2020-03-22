@@ -115,11 +115,6 @@ body_5 = model.AppendBody(trans4, joint_rot_z, body4)
 body_6 = model.AppendBody(trans5, joint_rot_z, body5)
 body_7 = model.AppendBody(trans6, joint_rot_z, body6)
 body_8 = model.AppendBody(trans7, joint_rot_z, body7)
-
-# print 'model', model
-# print 'body', body_1
-# print 'Inertia', body.mInertia
-# print 'trans', trans
 ```
 So far we have successfully built our robot's model in the RBDL. Now in order to be able to implement the gravity compensation controller, we need to use the inverse dynamics equation, which takes the joints position, velocity, and acceleration as input and passes the torque values for each joint of the robot. We then will feed the resulting torque back to the robot's joints to compensate for the gravity forces. Note that in the gravity compensation controller the values for the velocity and acceleration are put equal to zero since the robot is stationary and only the values for the position change. Thus, we put the `qdot` and `qddot` equal to zero.
 now we define a function that calculates the torque values for each joint of the robot.
