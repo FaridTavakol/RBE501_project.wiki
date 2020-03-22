@@ -3,13 +3,9 @@
 Written by Farid Tavakol
 
 This example demonstrates the derivation of the dynamics model of a serial robot using the RBDL library and the implementation of a gravity compensation controller in the AMBF simulator. For this example, we will use the KUKA lbr model as our test case but the same procedure can be used for other serial manipulators. Also, the RBDL library can be used for closed chain manipulators such as the dVRK MTM and PSM but it requires additional steps when creating the robot’s description in the RBDL. It is worth mentioning that the RBDL library is originally written as a C++ library but is also available as a python library using a python wrapper. In this example, we will use the python wrapper for the RBDL. The RBDL library can be accessed using [this](https://github.com/ORB-HD/rbdl-orb) link.
-
 ## Part one: Creating the robot model in the RBDL
-
 We will first start off by describing the robot's model in the RBDL and then proceed to the design of the gravity compensation controller in the AMBF. So, we would need two files, where in the first file we use RBDL to derive the dynamics of the robot, and in the second file, we implement the gravity compensation controller and visualize the robot in the AMBF.     
-
 For describing the robot's model in the RBDL, we use rbdl, numpy, and yaml libraries.  
-
 ```python   
 import numpy as np 
 import rbdl 
@@ -171,11 +167,8 @@ def get_G(q_):
 This marks the end of our first file. To summerize what we have done so far:
 * **Create the robot's model in the RBDL library using the values in the YAML file**
 * **Create the inverse dynamics function to return torque values**
-
 Now we will proceed to the second part of the tutorial that is the design of a gravity compensation controller for the KUKA lbr arm in the AMBF environment.
-
 ## Part two: Design of gravity compensation controller
-
 The libraries that are used in this part are as follows:
 ```python
 import rospy
@@ -202,17 +195,12 @@ def main():
 	pub = rospy.Publisher('/ambf/env/base/Command', ObjectCmd, queue_size=1)
 	rospy.init_node('kuka_gravity_compensation')
 	rate = rospy.Rate(1000)   #1000hz
-
-
 	cmd_msg = ObjectCmd()
 	cmd_msg.enable_position_controller = False
 	cmd_msg.position_controller_mask = [False]
-
 	while not rospy.is_shutdown():
-
 		G = get_G(pos)
 		tau= G  
-			
 		#define header
 		Header = std_msgs.msg.Header()
 		Header.stamp = rospy.Time.now()
@@ -221,10 +209,11 @@ def main():
 		pub.publish(cmd_msg)
 		rate.sleep()
 	# rospy.spin()
-	
-
 if __name__ == '__main__':
     try:
         main()
     except rospy.ROSInterruptException:
         pass	return pos
+```
+So, we have successfully created the gravity compensation controller for the KUKA lbr arm. To test your controller, you could interact with the robot in using the mouse or any other haptic deivces and the robot should remain stationary in any arbitrary position that you move it to. Below are some screenshots of the robot put in some arbitrary positions while being controlled by the gravity compensation controller.
+![](/home/aimlab/Downloads)
