@@ -139,7 +139,6 @@ def get_G(q_):
     tau   = np.zeros(7)   
     # RBDL inverse dynamics function
     rbdl.InverseDynamics(model, q, qdot, qddot, tau)
-    # print tau
     return tau
 ````
 This marks the end of our first file. To summerize what we have done so far:
