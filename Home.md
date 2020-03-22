@@ -11,66 +11,31 @@ We will first start off by describing the robot's model in the RBDL and then pro
 For describing the robot's model in the RBDL, we use rbdl, numpy, and yaml libraries.  
 
 ```python   
-
 import numpy as np 
-
 import rbdl 
-
 import yaml 
-
 ```   
-
 RBDL needs the information regarding the center of mass, mass, parent distance, the inertia, and the rotation axis for each link of the robot in order to derive the dynamics model. All those information are accessible through the robot's description file (YAML). For deriving the inertia of each link simply use the`get_inertia` command to access the inertia values for each link.   
-
 ```python 
-
 # Create a body for a given mass, center of mass, and inertia 
-
 # mass of each link of the robot. Here we are considering value one for all of the links (these values should match the mass values in the YAML file of the robot. 
-
 mass_arr = [[1],[1],[1],[1],[1],[1],[1],[1]]
 mass_arr = np.array(mass_arr)  
-
-  
-
 # Get the distance vector between two adjacent bodies 
-
 # The location of the joints with respect to the previous link's frame. These values are directly taken from the YAML file in Joints>parent pivot. 
-
 parent_dist = [[0.0,0.0,0.0],[0.0,0.0,0.103],[0.0,0.013,0.209],[0.0,-0.194,-0.009],[0.0,-0.013,0.202],[-0.002,0.202,-0.008],[0.002,-0.052,0.204],[-0.003,-0.05,0.053]] 
-
 parent_dist = np.array(parent_dist) 
-
-  
-
 # create the COM for the bodies 
-
 # These values can be found in the Body>inertia offset position. But be careful! In the YAML file, the center of mass of each link is described in the local coordinate frame. However, the orientation and possibly the position of that frame may be different than the frame in which your link's joint frame is described in the RBDL. So, you have to find and define the COM w.r.t the frame in which you described your model in the RBDL. The best way to do this is to open your model in the Blender software and compare your local frame with the RBDL frame and find the corresponding values for the COM. 
-
 com_pos = [[0.001,0,0.06],[0.0,-0.017,0.134],[0.0,-0.074,0.009],[0.0, 0.017, 0.134],[-0.001,0.081,0.008],[0.0,-0.017,0.129],[0.0,0.007,0.068],[0.006,0.0,0.015]]# 
-
 com_pos = np.array(com_pos) 
-
-  
-
 # create the inertia for the bodies 
-
 inertia = [[0.01,0.01,0.01],[0.00815814, 0.007363868, 0.003293455],[0.00812252, 0.00329668, 0.00733904],[0.008159,0.007421,0.00330],[0.0081471,0.003297,0.0073715],[0.0077265,0.006950,0.00329],[0.002983,0.003299,0.003146],[0.000651,0.0006512,0.001120]] # 
-
 inertia = np.array(inertia) # 8x3 
-
-  
-
-  
-
 # Create a joint from joint type The revolute joint can be selected(X,Y,Z) 
-
 # can be selected to define the axis of rotation 
-
 joint_rot_z = rbdl.Joint.fromJointType ("JointTypeRevoluteZ")# for revoulute joints
-
 joint_fixed= rbdl.Joint.fromJointType ("JointTypeFixed") #for the base
-
 # Some double checking for the assigned values  
 # Function to get the type of joint 
 # J_type = [['JointTypeFixed']] 
@@ -111,7 +76,6 @@ trans6.r = parent_dist[6]
 trans7 = rbdl.SpatialTransform()
 trans7.E =np.array([[1.0, 0.0, 0.0],[0.0,0.0,+1.0],[0.0,-1.0,0.0]])
 trans7.r = parent_dist[7]
-
 # Using principal inertia values from yaml file
 I_x = inertia[0][0]
 I_y = inertia[0][1]
@@ -137,7 +101,6 @@ I6_z = inertia[6][2]
 I7_x = inertia[7][0]
 I7_y = inertia[7][1]
 I7_z = inertia[7][2]
-
 # Creating the inertia Matrix
 inertia_matrix=[[I_x, 0, 0], [0, I_y, 0], [0, 0, I_z]],[[I1_x, 0, 0], [0, I1_y, 0], [0, 0, I1_z]],[[I2_x, 0, 0], [0, I2_y, 0], [0, 0, I2_z]],[[I3_x, 0, 0], [0, I3_y, 0], [0, 0, I3_z]],[[I4_x, 0, 0], [0, I4_y, 0], [0, 0, I4_z]],[[I5_x, 0, 0], [0, I5_y, 0], [0, 0, I5_z]],[[I6_x, 0, 0], [0, I6_y, 0], [0, 0, I6_z]],[[I7_x, 0, 0], [0, I7_y, 0], [0, 0, I7_z]]
 # print 'inertia', inertia_matrix
@@ -152,7 +115,6 @@ body4 = rbdl.Body.fromMassComInertia(mass_arr[4], com_pos[4], inertia_matrix[4])
 body5 = rbdl.Body.fromMassComInertia(mass_arr[5], com_pos[5], inertia_matrix[5])
 body6 = rbdl.Body.fromMassComInertia(mass_arr[6], com_pos[6], inertia_matrix[6])
 body7 = rbdl.Body.fromMassComInertia(mass_arr[7], com_pos[7], inertia_matrix[7])
-
 # Adding body to the model to create the complete robot
 body_1 = model.AppendBody(trans, joint_fixed, body)
 body_2 = model.AppendBody(trans1, joint_rot_z, body1)
