@@ -42,7 +42,7 @@ Now we need to create the kinematic chain of the robot using the physical values
 ```python
 model = rbdl.Model()
 model.gravity=[0,0,-9.81] # defining the direction of the gravity in the z direction (the default direction is set in the negative Y direction) 
-# first we create the spacial transformation for each links of the robot.nNote that the rotation matrix should be transposed. 
+# first we create the spacial transformation for each links of the robot.Note that the rotation matrix should be transposed. 
 trans = rbdl.SpatialTransform()
 trans.E = np.eye(3)#np.array([[0.0, -1.0, 0.0],[1.0,0.0,0.0],[0.0,0.0,1.0]])
 trans.r = parent_dist[0]
